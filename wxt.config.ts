@@ -4,7 +4,10 @@ import svgr from 'vite-plugin-svgr';
 
 // See https://wxt.dev/api/config.html
 export default defineConfig({
-	modules: ['@wxt-dev/module-react'],
+  modules: ['@wxt-dev/module-react'],
+  manifest: {
+    permissions: ['storage', 'tabs'],
+  },
 	vite: () => ({
     plugins: [
       tailwindcss(),

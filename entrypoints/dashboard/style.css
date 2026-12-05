@@ -1,0 +1,14 @@
+:root {
+  color: var(--color-brown3);
+  background-color: var(--color-cream1);
+
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-text-size-adjust: 100%;
+}
+
+body {
+  margin: var(--spacing-4);
+}

@@ -9,10 +9,10 @@ import { RectangularButton, SquareButton } from '@/components/Button/Button';
 function App() {
   return (
     <>
-      <div className="flex items-center">
+      <div className="flex justify-around">
         <div className="flex">
           <img src={reactLogo} alt="logo" />
-          <h1 style={{'font-size': '32px'} as React.CSSProperties}>Pet Bevo</h1>
+          <p className="text-3xl">Pet Bevo</p>
         </div>
         <div className="flex items-center gap-2">
           <SquareButton className="bg-green2 hover:not-active:bg-green1">
@@ -32,11 +32,8 @@ function App() {
           </SquareButton>
         </div>
       </div>
-      <hr />
-      <div>
-        <p>FOCUS</p>
-        <h1>25:00</h1>
-      </div>
+      <hr className="mt-4 mb-4" />
+      <TimerSessionPage />
     </>
   );
 }

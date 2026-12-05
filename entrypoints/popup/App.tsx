@@ -5,6 +5,8 @@ import ExitIconStatic from '@/assets/icons/Exit icon.svg?react';
 import PlayIcon from '@/assets/icons/colorless/Play icon.svg?react';
 import RoomIcon from '@/assets/icons/colorless/Room icon.svg?react';
 import { RectangularButton, SquareButton } from '@/components/Button/Button';
+import { buttonColors } from '@/components/Button/ButtonColors';
+import { TimerSessionPage } from '@/components/Timer/TimerSessionPage';
 
 function App() {
   return (
@@ -15,20 +17,14 @@ function App() {
           <p className="text-3xl">Pet Bevo</p>
         </div>
         <div className="flex items-center gap-2">
-          <SquareButton className="bg-green2 hover:not-active:bg-green1">
+          <SquareButton className={buttonColors.green}>
             <PlayIconStatic />
           </SquareButton>
-          <RectangularButton className="bg-orange2 hover:not-active:bg-orange1">
-            <p>Timer</p>
-          </RectangularButton>
-          <SquareButton className="bg-yellow2 hover:not-active:bg-yellow1">
+          <SquareButton className={buttonColors.yellow}>
             <ExitIconStatic />
           </SquareButton>
-          <SquareButton
-            className="bg-brown2 hover:not-active:bg-brown1"
-            size={110}
-          >
-            <RoomIcon className="size-18" />
+          <SquareButton className={buttonColors.orange}>
+            <RoomIcon />
           </SquareButton>
         </div>
       </div>

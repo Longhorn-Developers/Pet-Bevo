@@ -28,8 +28,8 @@ a:hover {
 body {
   margin: 20px;
   display: flex;
-  place-items: center;
-  min-width: 625px;
+  justify-content: center;
+  min-width: 400px;
   /*min-height: 100vh;*/
 }
 

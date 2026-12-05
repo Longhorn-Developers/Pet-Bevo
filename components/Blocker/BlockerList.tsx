@@ -4,6 +4,7 @@ import { RectangularButton, SquareButton } from '../Button/Button';
 import { addBlocked, removeBlocked } from '@/features/blocker/storage';
 import ExitIcon from '@/assets/icons/Exit icon.svg?react';
 import domains from '@/features/blocker/domains.json';
+import { buttonColors } from '../Button/ButtonColors';
 
 export function BlockerList() {
   const blocked = useBlocker();
@@ -12,7 +13,7 @@ export function BlockerList() {
   return (
     <>
       <p className="text-3xl">Blocked Sites</p>
-      <Panel className="flex items-center justify-between" color="green1">
+      <Panel className="flex items-center justify-between bg-green1">
         <input
           list="domain-list"
           type="url"
@@ -26,27 +27,20 @@ export function BlockerList() {
             <option value={domain} />
           ))}
         </datalist>
-        <RectangularButton color="orange" onClick={() => addBlocked(value)}>
+        <RectangularButton
+          className={buttonColors.orange}
+          onClick={() => addBlocked(value)}
+        >
           <p>Add</p>
         </RectangularButton>
       </Panel>
       <p>{value}</p>
       {blocked.map((hostname, index) => (
-        <Panel
-          color="cream2"
-          className="flex items-center justify-between mt-2"
+        <Panel className="flex items-center justify-between mt-2 bg-cream2"
         >
           <p className="text-2xl">{hostname}</p>
           <SquareButton
-            color="orange"
-            radius="4"
-            onClick={() => removeBlocked(index)}
-          >
-            <ExitIcon />
-          </SquareButton>
-          <SquareButton
-            color="orange"
-            radius="4"
+            className={buttonColors.orange}
             onClick={() => removeBlocked(index)}
           >
             <ExitIcon />

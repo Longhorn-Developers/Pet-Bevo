@@ -1,4 +1,3 @@
-import './Timer.module.css';
 import { useState } from 'react';
 import PlayIcon from '@/assets/icons/colorless/Play icon.svg?react';
 import PauseIcon from '@/assets/icons/colorless/Pause icon.svg?react';
@@ -10,6 +9,8 @@ import { pauseTimer, resumeTimer, resetTimer } from '@/features/timer/storage';
 import { useConfirmClose } from '@/features/timer/useConfirmClose';
 import { TimerState } from '@/features/timer/types';
 import { openPage } from '@/lib/navigation';
+import { buttonColors } from '../Button/ButtonColors';
+import { cn } from '@/lib/cn';
 
 async function handleResume(isPopup: boolean) {
   if (isPopup && (await openPage())) return;
@@ -39,26 +40,29 @@ export function Timer() {
           {state.type === 'study' ? 'FOCUS' : 'BREAK'}
         </p>
         <Panel
-          className="m-auto flex items-center justify-center"
-          color={`${color}${colorTint}`}
+          className={cn(
+            'm-auto flex items-center justify-center',
+            `bg-${color}${colorTint}`,
+          )}
           width="400px"
         >
-          <h1>{formatTime(timeLeft)}</h1>
+          <p className="font-bold text-6xl text-cream1 mr-4">
+            {formatTime(timeLeft)}
+          </p>
           {state.status === 'running' ? (
-            <SquareButton color="orange" onClick={pauseTimer}>
+            <SquareButton className={buttonColors.orange} onClick={pauseTimer}>
               <PauseIcon />
             </SquareButton>
           ) : (
             <SquareButton
-              color="orange"
+              className={buttonColors.orange}
               onClick={() => handleResume(isTab === false)}
             >
               <PlayIcon />
             </SquareButton>
           )}
           <SquareButton
-            color="orange"
-            radius="4"
+            className={buttonColors.orange}
             onClick={() => handleReset(isTab === false)}
           >
             <ExitIconStatic />

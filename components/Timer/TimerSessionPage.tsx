@@ -13,6 +13,7 @@ import { Panel } from '../Panel/Panel';
 import PlayIcon from '@/assets/icons/Play icon.svg?react';
 import ExitIcon from '@/assets/icons/Exit icon.svg?react';
 import { useTimerSession } from '@/features/timer/useTimerSession';
+import { buttonColors } from '../Button/ButtonColors';
 
 export function TimerSessionPage() {
   const { state } = useTimer();
@@ -24,13 +25,10 @@ export function TimerSessionPage() {
         <>
           <ul className="mb-4">
             {sessions.map((session, index) => (
-              <Panel
-                color="cream2"
-                className="flex items-center justify-between mb-2"
-              >
+              <Panel className="flex items-center justify-between mb-2 bg-cream2">
                 <div className="flex gap-2 items-center">
                   <SquareButton
-                    color="orange"
+                    className={buttonColors.orange}
                     onClick={() => {
                       openPage();
                       startTimer(
@@ -57,8 +55,7 @@ export function TimerSessionPage() {
                   </div>
                 </div>
                 <SquareButton
-                  color="orange"
-                  radius="4"
+                  className={buttonColors.orange}
                   onClick={() => removeSession(index)}
                 >
                   <ExitIcon />
@@ -66,7 +63,11 @@ export function TimerSessionPage() {
               </Panel>
             ))}
           </ul>
-          <RectangularButton color="cream" width={300} onClick={() => openPage()}>
+          <RectangularButton
+            className={buttonColors.cream}
+            width={300}
+            onClick={() => openPage()}
+          >
             <p>Create new session</p>
           </RectangularButton>
         </>

@@ -1,7 +1,6 @@
 import React from 'react';
 import ReactDOM from 'react-dom/client';
 import './style.css';
-import '@/assets/theme.css';
 import { TimerPage } from '@/components/Timer/TimerPage';
 import { BlockerList } from '@/components/Blocker/BlockerList';
 

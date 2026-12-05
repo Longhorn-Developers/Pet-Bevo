@@ -1,3 +1,5 @@
+@import "@/assets/tailwind.css";
+
 :root {
   color: var(--color-brown3);
   background-color: var(--color-cream1);
@@ -10,5 +12,6 @@
 }
 
 body {
-  margin: var(--spacing-4);
+  margin: auto;
+  max-width: 600px;
 }

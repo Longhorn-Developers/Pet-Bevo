@@ -8,6 +8,7 @@ import {
   startTimer,
 } from '@/features/timer/storage';
 import { useTimerSession } from '@/features/timer/useTimerSession';
+import { buttonColors } from '../Button/ButtonColors';
 
 export function TimerCreation() {
   const [studyTime, setStudyTime] = useState(25);
@@ -20,7 +21,7 @@ export function TimerCreation() {
       <div className="flex gap-4 justify-center">
         <div>
           <p className="text-2xl text-center">STUDY</p>
-          <Panel className="border-3" color="brown1">
+          <Panel className="border-3 bg-brown1">
             <input
               type="number"
               className="w-30"
@@ -33,7 +34,7 @@ export function TimerCreation() {
         </div>
         <div>
           <p className="text-2xl text-center">BREAK</p>
-          <Panel className="border-3" color="green1">
+          <Panel className="border-3 bg-green1">
             <input
               type="number"
               className="w-30"
@@ -46,7 +47,7 @@ export function TimerCreation() {
         </div>
         <div>
           <p className="text-2xl text-center">REPEAT</p>
-          <Panel className="border-3" color="yellow1">
+          <Panel className="border-3 bg-yellow1">
             <input
               type="number"
               className="w-30"
@@ -58,15 +59,14 @@ export function TimerCreation() {
         </div>
       </div>
       <p className="text-2xl text-center mt-4">SESSION TIME</p>
-      <Panel
-        color="green2"
-        className="w-100 m-auto mb-4 flex items-center justify-center"
-      >
-        <h1>{formatTime((studyTime + breakTime) * numRepeats)}</h1>
+      <Panel className="w-100 m-auto mb-4 flex items-center justify-center bg-green2">
+        <p className="font-bold text-6xl text-cream1">
+          {formatTime((studyTime + breakTime) * numRepeats)}
+        </p>
       </Panel>
       <div className="flex justify-around">
         <RectangularButton
-          color="orange"
+          className={buttonColors.orange}
           onClick={() => addSession(studyTime, breakTime, numRepeats)}
         >
           <p>
@@ -76,7 +76,7 @@ export function TimerCreation() {
           </p>
         </RectangularButton>
         <RectangularButton
-          color="orange"
+          className={buttonColors.orange}
           onClick={() => startTimer(studyTime, breakTime, numRepeats)}
         >
           <PlayIcon />

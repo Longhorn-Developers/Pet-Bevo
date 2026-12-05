@@ -1,0 +1,7 @@
+.panel {
+    background: var(--color-bg);
+    border-radius: var(--radius);
+    padding: var(--spacing-3);
+    gap: var(--spacing-2);
+    transition: background 0.5s;
+}

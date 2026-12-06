@@ -1,0 +1,19 @@
+{
+    "manifest_version": 3,
+    "name": "Bevo",
+    "version": "1.0",
+    "content_scripts": 
+    [
+        {
+            "matches": ["*://*/*"],
+            "js": ["content.js"]
+        }
+    ],
+    "web_accessible_resources": 
+    [
+        {
+            "resources": ["bevo.png"],
+            "matches": ["*://*/*"]
+        }
+    ]
+}
